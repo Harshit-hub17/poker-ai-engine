@@ -63,6 +63,15 @@ There is also `make sanitize`, which runs the same tests with AddressSanitizer a
 
 ## Project layout
 
+
+```
+include/   headers
+src/       implementation and main.cpp
+tests/     tests.cpp
+Makefile
+LICENSE
+```
+
 ## Limitations
 
 - The bots assume every opponent holds a random hand. They don't track betting patterns, so a big raise doesn't make them think you have something strong.
