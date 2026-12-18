@@ -1,31 +1,37 @@
 #include <iostream>
+#include <exception>
 #include "PokerEngine.h"
 
 int main() {
-    PokerEngine engine;
+    try {
+        PokerEngine engine;
 
-    std::cout << "Select mode:\n";
-    std::cout << "  1. Play 4-Player Texas Hold'em vs Monte Carlo Bots\n";
-    std::cout << "  2. Run Monte Carlo Convergence Experiment (O(1/sqrt(N)))\n";
-    std::cout << "Choice (1 or 2): ";
+        std::cout << "Select mode:\n";
+        std::cout << "  1. Play 4-Player Texas Hold'em vs Monte Carlo Bots\n";
+        std::cout << "  2. Run Monte Carlo Convergence Experiment (O(1/sqrt(N)))\n";
+        std::cout << "Choice (1 or 2): ";
 
-    int mode = 1;
-    std::cin >> mode;
+        int mode = 1;
+        if (!(std::cin >> mode)) return 1;
 
-    if (mode == 2) {
-        engine.runConvergenceBenchmark();
-        return 0;
+        if (mode == 2) {
+            engine.runConvergenceBenchmark();
+            return 0;
+        }
+
+        char playAgain = 'y';
+        while (playAgain == 'y' || playAgain == 'Y') {
+            engine.runHand();
+            std::cout << "\n----------------------------------------\n";
+            std::cout << "Play another round? (y/n): ";
+            if (!(std::cin >> playAgain)) break;
+            std::cout << "----------------------------------------\n\n";
+        }
+
+        std::cout << "Thanks for playing!\n";
+    } catch (const std::exception& e) {
+        std::cerr << "\nStopped: " << e.what() << "\n";
+        return 1;
     }
-
-    char playAgain = 'y';
-    while (playAgain == 'y' || playAgain == 'Y') {
-        engine.runHand();
-        std::cout << "\n----------------------------------------\n";
-        std::cout << "Play another round? (y/n): ";
-        std::cin >> playAgain;
-        std::cout << "----------------------------------------\n\n";
-    }
-
-    std::cout << "Thanks for playing!\n";
     return 0;
 }
