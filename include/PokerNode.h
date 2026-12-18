@@ -5,7 +5,7 @@
 #include <vector>
 
 struct Player {
-    int id;
+    int id = 0;
     std::string name;
     std::vector<std::string> holeCards;
     int chips = 1000;
