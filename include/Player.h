@@ -1,5 +1,5 @@
-#ifndef POKERNODE_H
-#define POKERNODE_H
+#ifndef PLAYER_H
+#define PLAYER_H
 
 #include <string>
 #include <vector>
@@ -9,9 +9,8 @@ struct Player {
     std::string name;
     std::vector<std::string> holeCards;
     int chips = 1000;
-    int currentBet = 0;
-    int totalHandBet = 0;
-    bool active = true;
+    int currentBet = 0;      
+    int totalHandBet = 0;    
     bool folded = false;
     bool isAllIn = false;
     bool isEliminated = false;
