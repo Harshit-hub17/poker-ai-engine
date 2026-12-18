@@ -1,36 +1,26 @@
-# 4-Player Texas Hold'em Poker Bot (C++)
+# 4-Player Texas Hold'em & Monte Carlo Equity Engine (C++)
 
-![Language](https://img.shields.io/badge/Language-C%2B%2B17-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)
-
-A high-performance, probability-driven Texas Hold'em poker simulation engine built in modern C++. The project combines an interactive 4-player terminal application with an integrated Monte Carlo simulation engine and Expected Value (EV) decision-making logic for AI opponents.
+I am a 1st-year CSE student interested in probability and game theory. I built this C++17 project to connect classroom calculus/probability with a complete Texas Hold'em betting engine—using Monte Carlo simulation and Expected Value (EV) rather than hard-coded rules.
 
 ---
 
-## Key Features
+## What It Does
 
-- **Monte Carlo AI Decision Engine:** Replaces static rule-based or random AI with a real-time equity evaluation system running Monte Carlo hand simulations.
-- **Expected Value (EV) Calculation:** AI opponents evaluate pot odds, effective stack sizes, and positional advantage to dynamically decide between `FOLD`, `CHECK`, `CALL`, and `RAISE`.
-- **Full Betting Round Engine:** Handles complete multi-player betting rounds across all streets: **Pre-Flop**, **Flop**, **Turn**, and **River**.
-- **Clean Architecture:** Zero heavy external dependencies—built purely with standard C++ headers and high-performance algorithms.
-
----
-
-## 🏛️ Core Architecture
-
-- **Game State Management (`include/PokerNode.h`):** Structures player states, chip stacks, betting contributions, and visual hand representations cleanly in modern C++ headers.
-- **Monte Carlo Engine (`src/main.cpp`):** Evaluates equity by simulating probabilistic runouts against opponent ranges to compute optimal decision trees.
-- **Pure C++ Performance:** Optimized execution speed allowing hundreds of thousands of Monte Carlo iterations per decision in milliseconds.
+- **Exact 7-Card Hand Evaluator:** Evaluates all $\binom{7}{5} = 21$ five-card combinations using integer card encoding ($0\text{--}51$) and base-15 positional scoring (`HandEvaluator.cpp`) so every hand rank and kicker breaks ties accurately.
+- **Monte Carlo Equity Simulator:** Estimates win/tie equity across unseen opponent hands and remaining board cards using partial Fisher-Yates sampling (`MonteCarlo.cpp`).
+- **EV & Pot-Odds Bots:** Bots compare estimated equity against pot odds $\frac{C}{P + C}$ and expected value $E \cdot P - (1 - E) \cdot C$ to decide between folding, checking, calling, and raising.
+- **Convergence Benchmark (Mode 2):** Measures sample standard deviation and runtime across $N \in \{100, 400, 1600, 6400, 25600\}$ rollouts to empirically verify $O(1/\sqrt{N})$ Monte Carlo convergence.
 
 ---
 
-## 📂 Project Structure
+## Build & Run
 
-```text
-poker-ai-engine/
-├── include/
-│   └── PokerNode.h       # Core game state nodes and player structures
-├── src/
-│   └── main.cpp          # Main game loop, betting driver, and EV engine
-└── README.md             # Project documentation
+Requires `g++` (C++17):
+
+```bash
+# Build and run the main program (game or convergence experiment)
+make
+./poker
+
+# Build and run unit tests
+make test
