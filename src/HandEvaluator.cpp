@@ -3,7 +3,7 @@
 #include <stdexcept>
 
 int HandEvaluator::cardToInt(const std::string& card) {
-    if (card.size() < 2) {
+    if (card.size() != 2) {
         throw std::invalid_argument("Invalid card string: " + card);
     }
     int r = 0;
@@ -119,6 +119,9 @@ int HandEvaluator::evaluate7Cards(const int cards[7]) {
 
 int HandEvaluator::evaluate7Strings(const std::vector<std::string>& hole,
                                     const std::vector<std::string>& board) {
+    if (hole.size() != 2 || board.size() != 5) {
+        throw std::invalid_argument("evaluate7Strings needs 2 hole cards and a 5 card board");
+    }
     int cards[7];
     cards[0] = cardToInt(hole[0]);
     cards[1] = cardToInt(hole[1]);
