@@ -5,6 +5,7 @@
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <stdexcept>
 
 MonteCarloSimulator::MonteCarloSimulator(unsigned int seed) : rng(seed) {}
 
@@ -12,21 +13,34 @@ double MonteCarloSimulator::estimateEquity(const std::vector<std::string>& holeC
                                            const std::vector<std::string>& currentBoard,
                                            int activeOpponents,
                                            int simulations) {
-    if (activeOpponents <= 0) return 1.0;
+    if (holeCards.size() != 2) {
+        throw std::invalid_argument("estimateEquity needs exactly two hole cards");
+    }
+    if (currentBoard.size() > 5) {
+        throw std::invalid_argument("board can't have more than 5 cards");
+    }
+    if (simulations <= 0) {
+        throw std::invalid_argument("simulations must be positive");
+    }
 
     bool used[52] = {false};
     int myCards[7];
     int boardCount = static_cast<int>(currentBoard.size());
 
-    myCards[0] = HandEvaluator::cardToInt(holeCards[0]);
-    myCards[1] = HandEvaluator::cardToInt(holeCards[1]);
-    used[myCards[0]] = true;
-    used[myCards[1]] = true;
+    auto take = [&](const std::string& s) {
+        int c = HandEvaluator::cardToInt(s);
+        if (used[c]) throw std::invalid_argument("duplicate card: " + s);
+        used[c] = true;
+        return c;
+    };
 
+    myCards[0] = take(holeCards[0]);
+    myCards[1] = take(holeCards[1]);
     for (int i = 0; i < boardCount; ++i) {
-        myCards[2 + i] = HandEvaluator::cardToInt(currentBoard[i]);
-        used[myCards[2 + i]] = true;
+        myCards[2 + i] = take(currentBoard[i]);
     }
+
+    if (activeOpponents <= 0) return 1.0;
 
     int rem[52];
     int remCount = 0;
@@ -35,6 +49,9 @@ double MonteCarloSimulator::estimateEquity(const std::vector<std::string>& holeC
     }
 
     int needed = (5 - boardCount) + (2 * activeOpponents);
+    if (needed > remCount) {
+        throw std::invalid_argument("not enough cards left in the deck for that many opponents");
+    }
     double totalEquity = 0.0;
 
     for (int sim = 0; sim < simulations; ++sim) {
